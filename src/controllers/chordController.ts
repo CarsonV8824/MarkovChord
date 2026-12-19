@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { generateNextChord, validChord } from '../services/chordService.js';
+import { generateNextChord, validChord, getAllChords } from '../services/chordService.js';
 
 export function generateChord(req: Request, res: Response) {
     const { chord } = req.body;
@@ -21,6 +21,6 @@ export function generateChord(req: Request, res: Response) {
     });
 }
 
-export function getAllChords(req: Request, res: Response) {
-    
+export function getEveryChord(req: Request, res: Response) {
+    res.json({allChords:getAllChords()});
 }

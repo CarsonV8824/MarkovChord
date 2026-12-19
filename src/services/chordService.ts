@@ -1,4 +1,4 @@
-import addon from '../native/chordAddon.node';
+import addon from '../native/addon.node';
 
 export function generateNextChord(chord: string): string {
     return addon.generateNextChord(chord);
