@@ -1,10 +1,10 @@
 import express from 'express';
 import { generateChord, getEveryChord } from '../controllers/chordController.js';
 
-const router = express.Router();
+const chordRouter = express.Router();
 
-router.post('/generate', generateChord);
+chordRouter.post('/generate', generateChord);
 
-router.get("/allChords", getEveryChord)
+chordRouter.get("/allChords", getEveryChord)
 
-export default router;
+export default chordRouter;
