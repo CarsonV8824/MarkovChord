@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "src/server.ts",
-    "type": "module",
+  "type": "module",
   "scripts": {
     "start": "tsx src/server.ts",
     "dev": "tsx watch src/server.ts",
@@ -23,5 +23,4 @@
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
-
 }
