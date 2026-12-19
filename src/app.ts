@@ -1,7 +1,7 @@
 import express from "express";
 import path from 'path';
 import { fileURLToPath } from 'url';
-import router from "./routes/chords.ts";
+import router from "./routes/chords.js";
 
 const app = express();
 const __filename = fileURLToPath(import.meta.url);

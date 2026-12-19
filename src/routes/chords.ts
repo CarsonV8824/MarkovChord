@@ -1,5 +1,5 @@
 import express from 'express';
-import { generateChord, getEveryChord } from '../controllers/chordController.ts';
+import { generateChord, getEveryChord } from '../controllers/chordController.js';
 
 const router = express.Router();
 
