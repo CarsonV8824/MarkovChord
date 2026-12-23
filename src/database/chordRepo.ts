@@ -21,6 +21,7 @@ export function getAllChordData(): ReturnDateData[] {
         FROM chords
         GROUP BY DATE(created_at)
         ORDER BY date ASC
+        LIMIT 7
     `);
 
     const results = stmt.all();
@@ -29,4 +30,25 @@ export function getAllChordData(): ReturnDateData[] {
         date: String(row.date),
         dateCount: Number(row.dateCount)
     }));
+}
+
+interface ReturnTopTenChords {
+    chord: string;
+    count: number;
+}
+
+export function getTopTenMostGeneratedChords(): ReturnTopTenChords[] {
+    const stmt = db.prepare(`
+        SELECT chord, COUNT(*) as chord_count
+        FROM chords
+        GROUP BY chord
+		ORDER BY chord_count DESC
+		LIMIT 10
+        `)
+    const results = stmt.all();
+
+    return results.map(row => ({
+        chord: String(row.chord),
+        count:Number(row.chord_count)
+    }))
 }
