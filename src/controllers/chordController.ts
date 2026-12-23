@@ -24,7 +24,7 @@ export function generateChord(req: Request, res: Response) {
         input: chord,
         generated: result
     });
-    saveChord(newChord+ " " + result);
+    saveChord(result);
     console.log(getAllChordData())
 }   
 

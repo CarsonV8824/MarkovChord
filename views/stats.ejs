@@ -22,20 +22,29 @@
             <%= title %>
         </h1>
 
-        <% if (stats.length === 0) { %>
+        <% if (frequencyUsed.length === 0) { %>
             <p>No generated chords recorded yet.</p>
         <% } else { %>
             <div class="chart-container">
                 <canvas id="chordsChart"></canvas>
             </div>
         <% } %>
+
+        <% if (mostCommonGeneratedChords.length === 0) { %>
+            <p>No generated chords recorded yet.</p>
+        <% } else { %>
+            <h2>Top 10 Most Generated Chords</h2>
+            <div class="chart-container">
+                <canvas id="mostGeneratedProgressions"></canvas>
+            </div>
+        <% } %>
     </main>
 
-    <% if (stats.length > 0) { %>
+    <% if (frequencyUsed.length > 0) { %>
         <script>
-            const stats = <%- JSON.stringify(stats) %>;
-            const labels = stats.map((stat) => stat.date);
-            const values = stats.map((stat) => stat.dateCount);
+            const frequencyUsed = <%- JSON.stringify(frequencyUsed) %>;
+            const labels = frequencyUsed.map((stat) => stat.date);
+            const values = frequencyUsed.map((stat) => stat.dateCount);
 
             new Chart(document.getElementById("chordsChart"), {
                 type: "bar",
@@ -64,6 +73,52 @@
             });
         </script>
     <% } %>
+
+    <% if (mostCommonGeneratedChords.length > 0) { %>
+        <script>
+            const mostCommonGeneratedChords =
+                <%- JSON.stringify(mostCommonGeneratedChords) %>;
+            const topChordLabels = mostCommonGeneratedChords.map(
+                (item) => item.chord
+            );
+            const topChordCounts = mostCommonGeneratedChords.map(
+                (item) => item.count
+            );
+
+            new Chart(document.getElementById("mostGeneratedProgressions"), {
+                type: "bar",
+                data: {
+                    labels: topChordLabels,
+                    datasets: [{
+                        label: "Generated count",
+                        data: topChordCounts,
+                        backgroundColor: "rgba(59, 130, 246, 0.8)",
+                        borderColor: "rgba(59, 130, 246, 1)",
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: "y",
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        </script>
+    <% } %>
+    
 </body>
 
 </html>
