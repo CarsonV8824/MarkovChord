@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import chordRouter from "./routes/chords.js";
 import { getAllChordData, getTopTenMostGeneratedChords } from "./database/chordRepo.js";
-
+import { getAllChords } from "./services/chordService.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,7 +24,7 @@ app.get('/', (req, res) => {
         title: 'Chord Generator'
     });
 });
-app.get("/stats", (req, res)=>{
+app.get("/stats", (req, res) => {
     res.render("stats", {
         title: "Stats",
         frequencyUsed: getAllChordData(),
@@ -32,4 +32,10 @@ app.get("/stats", (req, res)=>{
     });
 })
 
+app.get("/docs", (req, res) => {
+    res.render("docs", {
+        chordList: getAllChords()
+    }
+    )
+})
 export default app;

@@ -1,6 +1,8 @@
 :root {
     --header-color: #374151;
     --main-text: #f1f5f9;
+    --border: #9ca3af;
+    --scroll--backround: #4b5563;
 }
 
 * {
@@ -17,8 +19,30 @@
 .centerChords{
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    gap: 20px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 300px;
+}
+
+.centerChords li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.scroll-container {
+    width:auto;
+    height: 200px;
+
+    overflow-y: auto;
+    overflow-x: auto;
+    
+
+    border: 1px solid var(--border);
+    padding: 10px;
+    background-color: var(--scroll--backround);
 }
 
 body {
@@ -36,7 +60,7 @@ header {
     color: var(--main-text);
 
     padding: 15px 30px;
-    width: 100%;
+    width:auto;
 
     position: sticky;
     top: 0;
@@ -63,14 +87,9 @@ header nav a:hover {
     margin: 20px 0;
 }
 
-table {
-    border-collapse: collapse;
-    margin-bottom: 30px;
-}
-
-th,
-td {
-    border: 1px solid #cbd5e1;
-    padding: 8px 12px;
-    text-align: left;
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }

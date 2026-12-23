@@ -23,6 +23,9 @@ form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         const chord = document.getElementById("chord").value.split(" ");
+        if (!chord) {
+            throw new Error("Enter A Valid Progression");
+        }
         const ChordCount = document.getElementById("chordAmount").value || 1;
         // console.log(chord);
         let genChord = chord.join(",");
@@ -39,6 +42,13 @@ form.addEventListener("submit", async (event) => {
             });
 
             const data = await response.json();
+            if (response.status == 429)
+            {
+                throw new Error("Come back later to generate more chords");
+            }
+            if (!response.ok) {
+                throw new Error(data.error || `Request failed (${response.status})`)
+            }
 
             genChord += "," + data.generated;
         }
@@ -50,7 +60,7 @@ form.addEventListener("submit", async (event) => {
         localStorage.setItem("genChords", JSON.stringify(generatedChords))
     } catch (error) {
         console.error(error);
-        alert("come back soon for error")
+        alert(error instanceof Error ? error.message : "Something went wrong");
     }
 })
 
