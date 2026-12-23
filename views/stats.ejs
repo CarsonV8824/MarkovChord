@@ -25,6 +25,7 @@
         <% if (frequencyUsed.length === 0) { %>
             <p>No generated chords recorded yet.</p>
         <% } else { %>
+            <h2>Total Chords Generated Globally</h2>
             <div class="chart-container">
                 <canvas id="chordsChart"></canvas>
             </div>
@@ -33,7 +34,7 @@
         <% if (mostCommonGeneratedChords.length === 0) { %>
             <p>No generated chords recorded yet.</p>
         <% } else { %>
-            <h2>Top 10 Most Generated Chords</h2>
+            <h2>Top 10 Most Generated Chords Globally</h2>
             <div class="chart-container">
                 <canvas id="mostGeneratedProgressions"></canvas>
             </div>
