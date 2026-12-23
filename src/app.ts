@@ -2,6 +2,7 @@ import express from "express";
 import path from 'path';
 import { fileURLToPath } from 'url';
 import chordRouter from "./routes/chords.js";
+import { getAllChordData } from "./database/chordRepo.js";
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -23,5 +24,11 @@ app.get('/', (req, res) => {
         title: 'Chord Generator'
     });
 });
+app.get("/stats", (req, res)=>{
+    res.render("stats", {
+        title: "ChordGenStats",
+        stats: getAllChordData()
+    });
+})
 
 export default app;

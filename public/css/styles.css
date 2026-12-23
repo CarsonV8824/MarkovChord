@@ -47,3 +47,30 @@ header nav {
     display: flex;
     gap: 20px;
 }
+
+header nav a {
+    color: var(--main-text);
+    text-decoration: none;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+.chart-container {
+    width: min(800px, 90vw);
+    height: 400px;
+    margin: 20px 0;
+}
+
+table {
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+th,
+td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    text-align: left;
+}

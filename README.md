@@ -18,6 +18,7 @@ A website where users add onto chords using markov chains.
 - **Express** - web server and routing
 - **express-rate-limit** - API rate limiting
 - **EJS** - server-side HTML templates
+- **Chart.js** - bar chart visualization on the statistics page
 - **node-addon-api** - C++ and Node.js native addon bindings
 
 ## Development
