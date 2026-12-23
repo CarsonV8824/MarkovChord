@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { generateNextChord, validChord, getAllChords } from '../services/chordService.js';
 import {saveChord, getAllChordData} from "../database/chordRepo.js"
 
+
 export function generateChord(req: Request, res: Response) {
     const body = req.body as { chord?: unknown } | undefined;
     const chord = body?.chord;
