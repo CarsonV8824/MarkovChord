@@ -1,4 +1,5 @@
 import db from "./connection.js";
+import { SQLOutputValue } from "node:sqlite";
 
 export function saveChord(chord: string): void {
     const stmt = db.prepare(
@@ -24,12 +25,13 @@ export function getAllChordData(): ReturnDateData[] {
         LIMIT 7
     `);
 
-    const results = stmt.all();
+    const results: Record<string, SQLOutputValue>[] = stmt.all();
 
-    return results.map(row => ({
-        date: String(row.date),
-        dateCount: Number(row.dateCount)
-    }));
+    let returnArray: ReturnDateData[] = [];
+    for (let res of results) {
+        returnArray.push({ date: String(res.date), dateCount: Number(res.dateCount) });
+    }
+    return returnArray;
 }
 
 interface ReturnTopTenChords {
@@ -45,10 +47,12 @@ export function getTopTenMostGeneratedChords(): ReturnTopTenChords[] {
 		ORDER BY chord_count DESC
 		LIMIT 10
         `)
-    const results = stmt.all();
+    const results: Record<string, SQLOutputValue>[] = stmt.all();
 
-    return results.map(row => ({
-        chord: String(row.chord),
-        count:Number(row.chord_count)
-    }))
+    let returnArray: ReturnTopTenChords[] = [];
+    for (let row of results) {
+        returnArray.push({ chord: String(row.chord), count: Number(row.chord_count) });
+    }
+    return returnArray;
+
 }

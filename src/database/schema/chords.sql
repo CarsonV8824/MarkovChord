@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS chords (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     chord TEXT NOT NULL,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    created_at TEXT DEFAULT (datetime('now', 'localtime'))
 );

@@ -11,3 +11,7 @@ export function validChord(chord: string): boolean {
 export function getAllChords(): string[] {
     return addon.getAllChords();
 }
+
+export function generateNextCustomChord(inputChords:string, inputChordsList:string ):string {
+    return addon.generateNextCustomChord(inputChords, inputChordsList);
+}
