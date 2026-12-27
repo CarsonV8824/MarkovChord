@@ -6,9 +6,6 @@ import chordRouter from "./routes/chords.js";
 import { getAllChordData, getTopTenMostGeneratedChords } from "./database/chordRepo.js";
 import { getAllChords } from "./services/chordService.js";
 
-import dotenv from "dotenv";
-dotenv.config();
-
 declare module "express-session" {
     interface SessionData {
         visits: number;

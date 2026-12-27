@@ -1,5 +1,6 @@
 import cors from "cors";
 import type { NextFunction, Request, Response } from "express";
+import { websiteOrigin } from "../config.js";
 
 export const publicCors = cors({
     origin: "*",
@@ -8,14 +9,14 @@ export const publicCors = cors({
 });
 
 const websiteCorsHeaders = cors({
-    origin: "http://localhost:3000",
+    origin: websiteOrigin,
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
 });
 
 export function websiteCors(req: Request, res: Response, next: NextFunction) {
     const origin = req.header("origin");
-    if (!origin || origin !== "http://localhost:3000") {
+    if (!origin || origin !== websiteOrigin) {
         return res.status(403).json({
             error: "This endpoint must be used from the website"
         });
