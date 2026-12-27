@@ -2,8 +2,8 @@
 <html>
 
 <head>
+    <title>MarkovChord API Documentation</title>
     <link rel="stylesheet" href="/css/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -14,18 +14,156 @@
             <a href="/docs">Docs</a>
         </nav>
     </header>
-    <div>
-        <h2>Inputting chords</h2>
-        <p>Insert chords with the letter of the chord names capatlized. For example: C G Amin F</p>
-        <h2>All Chords</h2>
-        <ul>
-            <% chordList.forEach(chord => { %>
-                <li>
-                    <%= chord %>
-                </li>
-            <% }); %>
-        </ul>
-    </div>
+    <main class="docs">
+        <h1>MarkovChord API</h1>
+        <p>
+            The MarkovChord API generates the next chord in a progression and returns the
+            chords supported by the server. All endpoint URLs below are relative to the
+            MarkovChord website origin.
+        </p>
+
+        <section>
+            <h2>Chord format</h2>
+            <p>
+                Send a chord progression as an array of strings. Root notes use
+                capitalized letters, followed by an optional quality or extension.
+                Separate multiple chords in a progression with spaces.
+            </p>
+            <pre><code>["C", "G", "Am", "F"]</code></pre>
+            <p>
+                Common examples include <code>C</code>, <code>Dmin</code>, <code>G7</code>,
+                <code>Cmaj7</code>, <code>Fdim</code>, and <code>Amin</code>.
+                Invalid or unsupported chord names return HTTP 400.
+            </p>
+        </section>
+
+        <section>
+            <h2>Generate a chord</h2>
+            <p><code>POST /api/chords/generate</code></p>
+            <p>
+                Public endpoint. Accepts a non-empty array of strings and returns one
+                generated chord.
+            </p>
+
+            <h3>Request</h3>
+            <pre><code>{
+  "chord": ["C", "G", "Am", "F"]
+}</code></pre>
+
+            <h3>Response</h3>
+            <pre><code>{
+  "input": ["C", "G", "Am", "F"],
+  "generated": "C"
+}</code></pre>
+
+            <h3>Examples</h3>
+            <pre><code>curl -X POST https://your-markovchord-host.example/api/chords/generate \
+  -H "Content-Type: application/json" \
+  -d '{"chord":["C","G","Am","F"]}'</code></pre>
+
+            <pre><code>const response = await fetch(
+  "https://your-markovchord-host.example/api/chords/generate",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chord: ["C", "G", "Am", "F"] })
+  }
+);
+
+const data = await response.json();
+if (!response.ok) throw new Error(data.error);
+console.log(data.generated);</code></pre>
+        </section>
+
+        <section>
+            <h2>List supported chords</h2>
+            <p><code>GET /api/chords/allChords</code></p>
+            <p>
+                Public endpoint. Returns the complete list of chord names accepted by
+                <code>POST /api/chords/generate</code>.
+            </p>
+
+            <h3>Request</h3>
+            <pre><code>curl https://your-markovchord-host.example/api/chords/allChords</code></pre>
+
+            <h3>Response</h3>
+            <pre><code>{
+  "allChords": ["C", "Cm", "C7", "..."]
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Generate with a custom chord list</h2>
+            <p><code>POST /api/chords/customGenerate</code></p>
+            <p>
+                This endpoint is restricted to requests originating from the configured
+                MarkovChord website origin. It accepts a progression and a whitespace-
+                separated list of chords to use for generation.
+            </p>
+
+            <h3>Request</h3>
+            <pre><code>{
+  "chord": ["C", "G", "A", "F", "E"],
+  "chordList": "C Cm C7 Cmaj7 D Dm D7 Dmaj7"
+}</code></pre>
+
+            <h3>Response</h3>
+            <pre><code>{
+  "input": ["C", "G", "A", "F", "E"],
+  "generated": "C"
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Status and error responses</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>400</code></td>
+                        <td>The progression or custom chord list is missing or invalid.</td>
+                    </tr>
+                    <tr>
+                        <td><code>403</code></td>
+                        <td>The custom generator was called outside the configured website origin.</td>
+                    </tr>
+                    <tr>
+                        <td><code>429</code></td>
+                        <td>The endpoint rate limit was exceeded.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <pre><code>{
+  "error": "Chord must be a non-empty array of strings"
+}</code></pre>
+        </section>
+
+        <section>
+            <h2>Limits and CORS</h2>
+            <ul>
+                <li><code>/generate</code>: 100 requests per minute per client.</li>
+                <li><code>/customGenerate</code>: 100 requests per minute per client.</li>
+                <li><code>/allChords</code>: 5 requests per minute per client.</li>
+                <li>The public endpoints allow cross-origin browser requests.</li>
+                <li>Use <code>Content-Type: application/json</code> for POST requests.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Supported chords</h2>
+            <p>The server currently accepts the following chord names:</p>
+            <ul class="chord-list">
+                <% chordList.forEach(chord => { %>
+                    <li><code><%= chord %></code></li>
+                <% }); %>
+            </ul>
+        </section>
+    </main>
 </body>
 
 </html>

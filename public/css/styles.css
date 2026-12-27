@@ -93,3 +93,61 @@ form {
     justify-content: center;
     align-items: center;
 }
+
+.docs {
+    width: min(900px, calc(100% - 40px));
+    margin: 32px auto 64px;
+    color: #1f2937;
+}
+
+.docs section {
+    margin-top: 32px;
+}
+
+.docs h1,
+.docs h2,
+.docs h3 {
+    color: #111827;
+}
+
+.docs pre {
+    overflow-x: auto;
+    padding: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f8fafc;
+}
+
+.docs code {
+    font-family: Consolas, Monaco, "Courier New", monospace;
+}
+
+.docs table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.docs th,
+.docs td {
+    border: 1px solid #d1d5db;
+    padding: 10px;
+    text-align: left;
+}
+
+.docs th {
+    background: #e5e7eb;
+}
+
+.chord-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+}
+
+.chord-list li {
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 8px;
+}
