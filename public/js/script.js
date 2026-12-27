@@ -1,9 +1,31 @@
 console.log("loaded");
 
-const form = document.getElementById("chordForm");
+const formElement = document.getElementById("chordForm");
+if (!(formElement instanceof HTMLFormElement)) {
+    throw new Error("Chord generator form is missing");
+}
+const form = formElement;
 
-const chordAdd = document.getElementById("centerChords")
-let generatedChords = JSON.parse(localStorage.getItem("genChords")) || [];
+const chordAddElement = document.getElementById("centerChords");
+if (!(chordAddElement instanceof HTMLUListElement)) {
+    throw new Error("Chord list is missing");
+}
+const chordAdd = chordAddElement;
+
+const chordInputElement = document.getElementById("chord");
+if (!(chordInputElement instanceof HTMLInputElement)) {
+    throw new Error("Chord input is missing");
+}
+const chordInput = chordInputElement;
+
+const chordAmountElement = document.getElementById("chordAmount");
+if (!(chordAmountElement instanceof HTMLInputElement)) {
+    throw new Error("Chord amount input is missing");
+}
+const chordAmountInput = chordAmountElement;
+
+/** @type {string[]} */
+let generatedChords = JSON.parse(localStorage.getItem("genChords") || "[]");
 
 function addChordToHtml() {
     chordAdd.innerHTML = '';
@@ -22,11 +44,11 @@ form.addEventListener("submit", async (event) => {
     try {
         event.preventDefault();
 
-        const chord = document.getElementById("chord").value.split(" ");
+        const chord = chordInput.value.split(" ");
         if (!chord) {
             throw new Error("Enter A Valid Progression");
         }
-        const ChordCount = document.getElementById("chordAmount").value || 1;
+        const ChordCount = chordAmountInput.value === "" ? 1 : Number(chordAmountInput.value);
         // console.log(chord);
         let genChord = chord.join(",");
         for (let i = 0; i < ChordCount; i++) {
