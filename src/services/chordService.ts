@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import type nativeAddon from '../native/addon.node';
 
-const addon = createRequire(import.meta.url)('../native/addon.node') as typeof nativeAddon;
+const addon = createRequire(import.meta.url)('../../build/Release/addon.node') as typeof nativeAddon;
 
 export function generateNextChord(chord: string): string {
     return addon.generateNextChord(chord);

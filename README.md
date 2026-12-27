@@ -51,7 +51,7 @@ A website where users add onto chords using markov chains.
 The included `render.yaml` configures a Node.js web service. When creating the Render service,
 use the Blueprint workflow so Render picks up this configuration. The build runs
 `npm ci --include=dev` followed by `npm run build:native`; the native addon is compiled for
-Render's Linux environment and copied to `src/native/addon.node` before the app starts.
+Render's Linux environment at `build/Release/addon.node`, which the app loads directly.
 
 The `build:native` script uses `node-gyp`, so the host must have its platform's C++ build tools
 available. GitHub Actions builds and tests the addon on Linux, macOS, and Windows. Render
