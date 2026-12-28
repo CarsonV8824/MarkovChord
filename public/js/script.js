@@ -46,11 +46,21 @@ function saveAndUpdateButtons() {
     const hasChords = generatedChords.length > 0;
     clearButton.disabled = !hasChords;
     popButton.disabled = !hasChords;
+
+    const chordPlayer = (/** @type {any} */ (window)).ChordPlayer;
+    if (chordPlayer) {
+        chordPlayer.updatePlayButton();
+    }
 }
 
 clearButton.addEventListener("click", () => {
     generatedChords = [];
     chordAdd.innerHTML = '';
+
+    const chordPlayer = (/** @type {any} */ (window)).ChordPlayer;
+    if (chordPlayer) {
+        chordPlayer.clearSelection();
+    }
     saveAndUpdateButtons();
 })
 
@@ -62,11 +72,23 @@ popButton.addEventListener("click", () => {
 
 function addChordToHtml() {
     chordAdd.innerHTML = '';
+
+    const chordPlayer = (/** @type {any} */ (window)).ChordPlayer;
+    if (chordPlayer) {
+        chordPlayer.clearSelection();
+    }
+
     generatedChords.forEach((chord) => {
         const chordElement = document.createElement("li");
         chordElement.textContent = chord;
+        chordElement.dataset.progression = chord;
+        chordElement.setAttribute("role", "button");
+        chordElement.tabIndex = 0;
+        chordElement.setAttribute("aria-pressed", "false");
         chordAdd.appendChild(chordElement);
     });
+
+    saveAndUpdateButtons();
 }
 
 if (generatedChords) {

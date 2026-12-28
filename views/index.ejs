@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chord Generator | MarkovChord</title>
+    <link rel="icon" type="image/x-icon" href="/assets/chord_markov_icon.ico">
     <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+    <script defer src="/js/play.js"></script>
     <script defer src="/js/script.js"></script>
 </head>
 
@@ -13,7 +16,7 @@
     <header>
         <nav aria-label="Primary navigation">
             <a class="brand" href="/" aria-label="MarkovChord home">
-                <span class="brand-mark">M</span>
+                <span class="brand-mark"><img src="/assets/chord_markov_icon.ico" alt=""></span>
                 <span>MarkovChord</span>
             </a>
             <div class="nav-links">
@@ -28,30 +31,18 @@
         <section class="generator-panel" aria-labelledby="generator-heading">
             <div class="generator-heading">
                 <p class="eyebrow">Chord progression tool</p>
-                <h1 id="generator-heading"><%= title %></h1>
+                <h1 id="generator-heading">
+                    <%= title %>
+                </h1>
                 <p>Build a sequence by starting with a few known chords.</p>
             </div>
 
             <form id="chordForm" class="generator-form">
                 <label for="chord">Starting progression</label>
-                <input
-                    type="text"
-                    id="chord"
-                    name="chord"
-                    placeholder="C G Amin F"
-                    autocomplete="off"
-                    required
-                />
+                <input type="text" id="chord" name="chord" placeholder="C G Amin F" autocomplete="off" required />
 
                 <label for="chordAmount">Number to generate</label>
-                <input
-                    type="number"
-                    id="chordAmount"
-                    name="chordAmount"
-                    value="1"
-                    min="1"
-                    max="100"
-                />
+                <input type="number" id="chordAmount" name="chordAmount" value="1" min="1" max="100" />
 
                 <button type="submit">Generate chords</button>
             </form>
@@ -64,6 +55,7 @@
             </div>
             <div class="results-actions" aria-label="Progression actions">
                 <button type="button" id="popBtn" class="results-action results-action-secondary">Pop</button>
+                <button type="button" id="playButton" class="results-action results-action-play" disabled>Play</button>
                 <button type="button" id="clearBtn" class="results-action results-action-clear">Clear</button>
             </div>
             <div class="scroll-container">
