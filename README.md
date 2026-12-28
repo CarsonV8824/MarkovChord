@@ -1,19 +1,85 @@
 # MarkovChord
 
-A website where users add onto chords using markov chains.
+A web app for generating and exploring chord progressions with a Markov-chain engine.
 
-# Tech Stack
+## Preview
 
-- Node.js
-- TypeScript
-- C++
-- SQLite
-- EJS
-- Python
+![MarkovChord interface](preview.png)
 
-# Packages and Tools
+## Engine
 
-## Runtime npm packages
+The chord-generation engine is written in C++ and exposed to Node.js through a native addon. It uses the first 5,000 lines of Chordonomicon chord progressions to generate probable next chords and custom progressions.
+
+## Features
+
+### Generator
+
+- Enter a starting chord progression.
+- Choose how many chords to generate.
+- Remove the last generated chord.
+- Clear the current progression.
+- Play a generated progression in the browser.
+- Hover over a chord progression to see the Markov probabilities.
+
+### Stats
+
+- View API usage over the past week.
+- View the most commonly generated chords.
+
+### Docs
+
+- Learn how to use the public chord API.
+- Explore the chord progressions used by the data set.
+
+## Project Structure
+
+```text
+chord_api/
+├── cpp/                    # C++ chord-generation implementation and native addon binding
+├── src/
+│   ├── app.ts              # Express app configuration and routes
+│   ├── server.ts           # HTTP server entry point
+│   ├── config.ts           # Environment and application configuration
+│   ├── controllers/        # API request handlers
+│   ├── database/           # SQLite connection, schema, and repositories
+│   ├── middleware/         # CORS and rate-limiting middleware
+│   ├── native/             # Native addon binary and TypeScript declarations
+│   ├── routes/             # Express route definitions
+│   └── services/           # Chord-generation business logic
+├── public/
+│   ├── assets/             # Static media assets
+│   ├── css/                # Stylesheets and color guidance
+│   └── js/                 # Browser-side JavaScript
+├── views/                  # EJS templates
+├── tests/                  # Vitest, API, and manual test files
+├── build/                  # Generated native addon build artifacts
+├── scripts/                # Build and deployment helper scripts
+├── binding.gyp             # node-gyp native addon configuration
+├── package.json            # npm scripts and dependencies
+├── render.yaml             # Render deployment configuration
+└── tsconfig.json           # TypeScript compiler configuration
+```
+
+## Tech Stack
+
+| Area | Technology | Purpose |
+| --- | --- | --- |
+| Runtime | Node.js | Runs the HTTP server and application logic |
+| Language | TypeScript | Implements the Express API, data layer, and services |
+| Web framework | Express 5 | Provides routing and middleware |
+| Templates | EJS | Renders server-side HTML pages |
+| Native engine | C++ and `node-addon-api` | Implements chord generation and exposes it to Node.js |
+| Native build | node-gyp | Compiles the C++ addon on each platform |
+| Database | SQLite via `node:sqlite` | Stores and retrieves chord statistics |
+| Frontend | HTML, CSS, and browser JavaScript | Provides the web interface and client interactions |
+| Charts | Chart.js | Visualizes generated-chord statistics |
+| Testing | Vitest | Runs the TypeScript test suite |
+| API testing | Python `requests` | Provides additional API integration checks |
+| Deployment | Render | Hosts the Node.js web service |
+
+## Packages and Tools
+
+### Runtime npm packages
 
 | Package | Declared version | Purpose |
 | --- | --- | --- |
@@ -25,7 +91,7 @@ A website where users add onto chords using markov chains.
 | `express-session` | `^1.19.0` | Maintain user sessions |
 | `node-addon-api` | `^8.9.2` | Node.js bindings for the C++ native addon |
 
-## Development and test npm packages
+### Development and test npm packages
 
 | Package | Declared version | Purpose |
 | --- | --- | --- |
@@ -39,7 +105,7 @@ A website where users add onto chords using markov chains.
 | `typescript` | `^7.1.2` | TypeScript compiler |
 | `vitest` | `^5.1.2` | Run the TypeScript test suite |
 
-## Other dependencies and built-in technologies
+### Other dependencies and built-in technologies
 
 - **Chart.js** - loaded from jsDelivr in the EJS pages for charts; it is not an npm dependency.
 - **Python `requests`** - used by the API test scripts; it is not declared in a Python dependency file.
