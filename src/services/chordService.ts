@@ -18,3 +18,7 @@ export function getAllChords(): string[] {
 export function generateNextCustomChord(inputChords:string, inputChordsList:string ):string {
     return addon.generateNextCustomChord(inputChords, inputChordsList);
 }
+
+export function getChordPropablitiesOnCertainChords(chord: string): Record<string, number> {
+    return addon.getChordPropablitiesOnCertainChords(chord);
+}

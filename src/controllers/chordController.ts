@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { generateNextChord, validChord, getAllChords, generateNextCustomChord } from '../services/chordService.js';
+import { generateNextChord, validChord, getAllChords, generateNextCustomChord, getChordPropablitiesOnCertainChords } from '../services/chordService.js';
 import { saveChord, getAllChordData } from "../database/chordRepo.js"
 
 
@@ -63,4 +63,34 @@ export function generateCustomChords(req: Request, res: Response) {
         return res.status(400).json({ error: "Check your format of your chords" })
     }
 
+}
+
+export function getChordProp(req: Request, res: Response) {
+    const body = req.body as { chords?: unknown; chord?: unknown } | undefined;
+    const chords = body?.chords ?? body?.chord;
+
+    if (!Array.isArray(chords) || chords.length < 2 || !chords.every((item: unknown) => typeof item === 'string')) {
+        return res.status(400).json({
+            error: 'Chords must be an array containing at least two strings'
+        });
+    }
+
+    const progression = chords.join(' ');
+    if (!validChord(progression)) {
+        return res.status(400).json({
+            error: 'Chords are not in the supported chord format'
+        });
+    }
+
+    try {
+        const result = getChordPropablitiesOnCertainChords(progression);
+        return res.json({
+            input: chords,
+            probabilities: result
+        });
+    } catch (error) {
+        return res.status(400).json({
+            error: 'Check the format of your chords'
+        });
+    }
 }

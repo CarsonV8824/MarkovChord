@@ -51,6 +51,18 @@ def test_custom_chords_generate_should_block():
     data = response.json()
     assert data.get("error")
 
+def test_chord_prob():
+    response = requests.post(
+        f"{BASE_URL}/api/chords/probabilities",
+        json={
+            "chord": ["C", "G", "A", "F"],
+            "chordList": "C G A F Emin A F#dim G Gdim"
+        },
+    )
+    data = response.json()
+    assert response.status_code == 200
+    assert isinstance(data["probabilities"], object)
+
 def test_rate_limit_generate_chords():
     response = None
     for _ in range(200):

@@ -222,7 +222,10 @@ console.log("chord player loaded");
             await tone.start();
             await tone.loaded();
 
-            const chordNames = selectedProgression.split(",").filter(Boolean);
+            const chordNames = selectedProgression
+                .split(/[\s,]+/)
+                .map((chordName) => chordName.trim())
+                .filter(Boolean);
             const startTime = tone.now() + 0.05;
 
             chordNames.forEach((chordName, index) => {

@@ -4,6 +4,7 @@ declare module '*.node' {
         validChord(chord: string): boolean;
         getAllChords(): string[];
         generateNextCustomChord(inputChords:string, inputChordsList:string ): string;
+        getChordPropablitiesOnCertainChords(chord: string): Record<string, number>;
     };
 
     export default addon;
