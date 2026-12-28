@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>MarkovChord API Documentation</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation | MarkovChord</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
     <header>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/stats">Stats</a>
-            <a href="/docs">Docs</a>
+        <nav aria-label="Primary navigation">
+            <a class="brand" href="/" aria-label="MarkovChord home">
+                <span class="brand-mark">M</span>
+                <span>MarkovChord</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Generator</a>
+                <a href="/stats">Stats</a>
+                <a href="/docs" aria-current="page">Docs</a>
+            </div>
         </nav>
     </header>
     <main class="docs">
@@ -158,9 +166,9 @@ console.log(data.generated);</code></pre>
             <h2>Supported chords</h2>
             <p>The server currently accepts the following chord names:</p>
             <ul class="chord-list">
-                <% chordList.forEach(chord => { %>
+                <% chordList.forEach(chord=> { %>
                     <li><code><%= chord %></code></li>
-                <% }); %>
+                    <% }); %>
             </ul>
         </section>
     </main>

@@ -1,40 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Chord Generator</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chord Generator | MarkovChord</title>
     <link rel="stylesheet" href="/css/styles.css">
     <script defer src="/js/script.js"></script>
 </head>
 
-<body>
+<body class="index-page">
     <header>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/stats">Stats</a>
-            <a href="/docs">Docs</a>
+        <nav aria-label="Primary navigation">
+            <a class="brand" href="/" aria-label="MarkovChord home">
+                <span class="brand-mark">M</span>
+                <span>MarkovChord</span>
+            </a>
+            <div class="nav-links">
+                <a href="/" aria-current="page">Generator</a>
+                <a href="/stats">Stats</a>
+                <a href="/docs">Docs</a>
+            </div>
         </nav>
     </header>
-    <div class="center">
-        <h1>
-            <%= title %>
-        </h1>
 
-        <form id="chordForm">
-            <input type="text" id="chord" placeholder="C" />
-            <input type="number" id="chordAmount" placeholder="1" min="1" max="100"/>
+    <main class="generator-shell">
+        <section class="generator-panel" aria-labelledby="generator-heading">
+            <div class="generator-heading">
+                <p class="eyebrow">Chord progression tool</p>
+                <h1 id="generator-heading"><%= title %></h1>
+                <p>Build a sequence by starting with a few known chords.</p>
+            </div>
 
-            <button type="submit">Submit</button>
-        </form>
-    </div>
+            <form id="chordForm" class="generator-form">
+                <label for="chord">Starting progression</label>
+                <input
+                    type="text"
+                    id="chord"
+                    name="chord"
+                    placeholder="C G Amin F"
+                    autocomplete="off"
+                    required
+                />
 
-    <div class="scroll-container">
-    
-        <ul class="centerChords" id ="centerChords">
-            
-        </ul>
-    
-    </div>
+                <label for="chordAmount">Number to generate</label>
+                <input
+                    type="number"
+                    id="chordAmount"
+                    name="chordAmount"
+                    value="1"
+                    min="1"
+                    max="100"
+                />
+
+                <button type="submit">Generate chords</button>
+            </form>
+        </section>
+
+        <section class="results-panel" aria-labelledby="results-heading">
+            <div class="results-heading">
+                <h2 id="results-heading">Generated progressions</h2>
+                <span class="results-status">Saved locally</span>
+            </div>
+            <div class="results-actions" aria-label="Progression actions">
+                <button type="button" id="popBtn" class="results-action results-action-secondary">Pop</button>
+                <button type="button" id="clearBtn" class="results-action results-action-clear">Clear</button>
+            </div>
+            <div class="scroll-container">
+                <ul class="centerChords" id="centerChords"></ul>
+            </div>
+        </section>
+    </main>
 </body>
 
 </html>

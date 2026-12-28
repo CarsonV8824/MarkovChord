@@ -24,8 +24,41 @@ if (!(chordAmountElement instanceof HTMLInputElement)) {
 }
 const chordAmountInput = chordAmountElement;
 
+const clearElement = document.getElementById("clearBtn")
+if (!(clearElement instanceof HTMLButtonElement)) {
+    throw new Error("clear button not found")
+}
+
+const clearButton = clearElement;
+
+const popElement = document.getElementById("popBtn")
+if (!(popElement instanceof HTMLButtonElement)) {
+    throw new Error("pop button not found")
+}
+
+const popButton = popElement;
+
 /** @type {string[]} */
 let generatedChords = JSON.parse(localStorage.getItem("genChords") || "[]");
+
+function saveAndUpdateButtons() {
+    localStorage.setItem("genChords", JSON.stringify(generatedChords));
+    const hasChords = generatedChords.length > 0;
+    clearButton.disabled = !hasChords;
+    popButton.disabled = !hasChords;
+}
+
+clearButton.addEventListener("click", () => {
+    generatedChords = [];
+    chordAdd.innerHTML = '';
+    saveAndUpdateButtons();
+})
+
+popButton.addEventListener("click", () => {
+    generatedChords.pop();
+    addChordToHtml();
+    saveAndUpdateButtons();
+})
 
 function addChordToHtml() {
     chordAdd.innerHTML = '';
@@ -38,6 +71,7 @@ function addChordToHtml() {
 
 if (generatedChords) {
     addChordToHtml();
+    saveAndUpdateButtons();
 }
 
 form.addEventListener("submit", async (event) => {
@@ -79,7 +113,7 @@ form.addEventListener("submit", async (event) => {
         // console.log(data);
         addChordToHtml();
 
-        localStorage.setItem("genChords", JSON.stringify(generatedChords))
+        saveAndUpdateButtons();
     } catch (error) {
         console.error(error);
         alert(error instanceof Error ? error.message : "Something went wrong");

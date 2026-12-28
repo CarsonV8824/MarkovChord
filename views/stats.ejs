@@ -1,45 +1,68 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>
-        <%= title %>
-    </title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats | MarkovChord</title>
     <link rel="stylesheet" href="/css/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 
-<body>
+<body class="stats-page">
     <header>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/stats">Stats</a>
-            <a href="/docs">Docs</a>
+        <nav aria-label="Primary navigation">
+            <a class="brand" href="/" aria-label="MarkovChord home">
+                <span class="brand-mark">M</span>
+                <span>MarkovChord</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Generator</a>
+                <a href="/stats" aria-current="page">Stats</a>
+                <a href="/docs">Docs</a>
+            </div>
         </nav>
     </header>
 
-    <main class="center">
-        <h1>
-            <%= title %>
-        </h1>
+    <main class="stats-shell">
+        <div class="stats-heading">
+            <p class="eyebrow">Usage overview</p>
+            <h1><%= title %></h1>
+        </div>
 
-        <% if (frequencyUsed.length === 0) { %>
-            <p>No generated chords recorded yet.</p>
-        <% } else { %>
-            <h2>Total Chords Generated Globally</h2>
-            <div class="chart-container">
-                <canvas id="chordsChart"></canvas>
-            </div>
-        <% } %>
+        <div class="stats-grid">
+            <% if (frequencyUsed.length === 0) { %>
+                <section class="chart-card chart-card-empty">
+                    <h2>Total Chords Generated Globally</h2>
+                    <p>No generated chords recorded yet.</p>
+                </section>
+            <% } else { %>
+                <section class="chart-card">
+                    <div class="chart-card-heading">
+                        <h2>Total Chords Generated Globally</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chordsChart"></canvas>
+                    </div>
+                </section>
+            <% } %>
 
-        <% if (mostCommonGeneratedChords.length === 0) { %>
-            <p>No generated chords recorded yet.</p>
-        <% } else { %>
-            <h2>Top 10 Most Generated Chords Globally</h2>
-            <div class="chart-container">
-                <canvas id="mostGeneratedProgressions"></canvas>
-            </div>
-        <% } %>
+            <% if (mostCommonGeneratedChords.length === 0) { %>
+                <section class="chart-card chart-card-empty">
+                    <h2>Top 10 Most Generated Chords Globally</h2>
+                    <p>No generated chords recorded yet.</p>
+                </section>
+            <% } else { %>
+                <section class="chart-card">
+                    <div class="chart-card-heading">
+                        <h2>Top 10 Most Generated Chords Globally</h2>
+                    </div>
+                    <div class="chart-container chart-container-horizontal">
+                        <canvas id="mostGeneratedProgressions"></canvas>
+                    </div>
+                </section>
+            <% } %>
+        </div>
     </main>
 
     <% if (frequencyUsed.length > 0) { %>
@@ -55,20 +78,37 @@
                     datasets: [{
                         label: "Chords generated",
                         data: values,
-                        backgroundColor: "rgba(55, 65, 81, 0.8)",
-                        borderColor: "rgba(55, 65, 81, 1)",
-                        borderWidth: 1
+                        backgroundColor: "rgba(40, 122, 79, 0.82)",
+                        borderColor: "rgba(31, 98, 64, 1)",
+                        borderWidth: 1,
+                        borderRadius: 5,
+                        borderSkipped: false
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: { intersect: false, mode: "index" },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            padding: 12,
+                            backgroundColor: "#18251f",
+                            titleColor: "#eef5ef",
+                            bodyColor: "#eef5ef"
+                        }
+                    },
                     scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: { color: "#68736d" }
+                        },
                         y: {
                             beginAtZero: true,
-                            ticks: {
-                                precision: 0
-                            }
+                            border: { display: false },
+                            grid: { color: "#e7ece7" },
+                            ticks: { color: "#68736d", precision: 0 }
                         }
                     }
                 }
@@ -78,14 +118,9 @@
 
     <% if (mostCommonGeneratedChords.length > 0) { %>
         <script>
-            const mostCommonGeneratedChords =
-                <%- JSON.stringify(mostCommonGeneratedChords) %>;
-            const topChordLabels = mostCommonGeneratedChords.map(
-                (item) => item.chord
-            );
-            const topChordCounts = mostCommonGeneratedChords.map(
-                (item) => item.count
-            );
+            const mostCommonGeneratedChords = <%- JSON.stringify(mostCommonGeneratedChords) %>;
+            const topChordLabels = mostCommonGeneratedChords.map((item) => item.chord);
+            const topChordCounts = mostCommonGeneratedChords.map((item) => item.count);
 
             new Chart(document.getElementById("mostGeneratedProgressions"), {
                 type: "bar",
@@ -94,33 +129,44 @@
                     datasets: [{
                         label: "Generated count",
                         data: topChordCounts,
-                        backgroundColor: "rgba(59, 130, 246, 0.8)",
-                        borderColor: "rgba(59, 130, 246, 1)",
-                        borderWidth: 1
+                        backgroundColor: "rgba(40, 122, 79, 0.82)",
+                        borderColor: "rgba(31, 98, 64, 1)",
+                        borderWidth: 1,
+                        borderRadius: 5,
+                        borderSkipped: false
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     indexAxis: "y",
+                    interaction: { intersect: false, mode: "index" },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            padding: 12,
+                            backgroundColor: "#18251f",
+                            titleColor: "#eef5ef",
+                            bodyColor: "#eef5ef"
+                        }
+                    },
                     scales: {
                         x: {
                             beginAtZero: true,
-                            ticks: {
-                                precision: 0
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
+                            border: { display: false },
+                            grid: { color: "#e7ece7" },
+                            ticks: { color: "#68736d", precision: 0 }
+                        },
+                        y: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: { color: "#68736d" }
                         }
                     }
                 }
             });
         </script>
     <% } %>
-    
 </body>
 
 </html>
