@@ -331,14 +331,13 @@ header nav a {
     transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
-.centerChords li[data-tooltip]::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    left: 12px;
-    bottom: calc(100% + 8px);
-    z-index: 30;
+.chord-tooltip {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2147483647;
     width: max-content;
-    max-width: min(360px, calc(100vw - 80px));
+    max-width: min(360px, calc(100vw - 16px));
     padding: 8px 10px;
     border: 1px solid #30483a;
     border-radius: 6px;
@@ -353,11 +352,12 @@ header nav a {
     visibility: hidden;
     pointer-events: none;
     transform: translateY(4px);
+    display: none;
     transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
 }
 
-.centerChords li:hover::after,
-.centerChords li:focus-visible::after {
+.chord-tooltip.visible {
+    display: block;
     opacity: 1;
     visibility: visible;
     transform: translateY(0);

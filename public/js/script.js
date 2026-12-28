@@ -43,6 +43,50 @@ let generatedChords = JSON.parse(localStorage.getItem("genChords") || "[]");
 
 const probabilityCache = new Map();
 
+const chordTooltip = document.createElement("div");
+/** @type {HTMLLIElement|null} */
+let currentTooltipElement = null;
+chordTooltip.className = "chord-tooltip";
+chordTooltip.setAttribute("role", "tooltip");
+chordTooltip.setAttribute("aria-hidden", "true");
+document.body.appendChild(chordTooltip);
+
+/** @param {HTMLLIElement} chordElement */
+function showChordTooltip(chordElement) {
+    const text = chordElement.dataset.tooltip;
+    currentTooltipElement = chordElement;
+    if (!text) {
+        return;
+    }
+
+    chordTooltip.textContent = text;
+    chordTooltip.classList.add("visible");
+    chordTooltip.setAttribute("aria-hidden", "false");
+
+    const rect = chordElement.getBoundingClientRect();
+    const tooltipRect = chordTooltip.getBoundingClientRect();
+
+    const gap = 8;
+    let left = rect.left + 12;
+    let top = rect.top - tooltipRect.height - gap;
+
+    if (top < 8) {
+        top = rect.bottom + gap;
+    }
+
+    left = Math.max(8, Math.min(left, window.innerWidth - tooltipRect.width - 8));
+    top = Math.max(8, Math.min(top, window.innerHeight - tooltipRect.height - 8));
+
+    chordTooltip.style.left = `${left}px`;
+    chordTooltip.style.top = `${top}px`;
+}
+
+function hideChordTooltip() {
+    currentTooltipElement = null;
+    chordTooltip.classList.remove("visible");
+    chordTooltip.setAttribute("aria-hidden", "true");
+}
+
 /** @type {Record<string, string>} */
 const storedTooltipCache = JSON.parse(localStorage.getItem("chordTooltipCacheV2") || "{}");
 
@@ -138,6 +182,9 @@ async function loadProbabilityTooltip(chordElement, progression) {
         chordElement.dataset.tooltip = tooltip;
         chordElement.dataset.tooltipLoaded = "true";
         saveTooltipCache(progression, tooltip);
+        if (chordTooltip.classList.contains("visible") && currentTooltipElement === chordElement) {
+            showChordTooltip(chordElement);
+        }
     } catch (error) {
         console.error(error);
         probabilityCache.delete(progression);
@@ -193,10 +240,19 @@ function addChordToHtml() {
         chordElement.setAttribute("aria-pressed", "false");
         chordElement.addEventListener("mouseenter", () => {
             void loadProbabilityTooltip(chordElement, chord);
+            showChordTooltip(chordElement);
         });
+        chordElement.addEventListener("mousemove", () => {
+            if (chordTooltip.classList.contains("visible")) {
+                showChordTooltip(chordElement);
+            }
+        });
+        chordElement.addEventListener("mouseleave", hideChordTooltip);
         chordElement.addEventListener("focus", () => {
             void loadProbabilityTooltip(chordElement, chord);
+            showChordTooltip(chordElement);
         });
+        chordElement.addEventListener("blur", hideChordTooltip);
         chordAdd.appendChild(chordElement);
     });
 
@@ -239,6 +295,9 @@ async function prefetchSavedTooltipCache() {
                 if (chordElement instanceof HTMLLIElement && chordElement.dataset.progression === progression) {
                     chordElement.dataset.tooltip = tooltip;
                     chordElement.dataset.tooltipLoaded = "true";
+                    if (chordTooltip.classList.contains("visible") && currentTooltipElement === chordElement) {
+                        showChordTooltip(chordElement);
+                    }
                 }
             });
         } catch (error) {
